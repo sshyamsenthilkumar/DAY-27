@@ -1,0 +1,100 @@
+     Alert demo
+
+package automation;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Alert;
+
+
+
+
+public class Alertdemo {
+
+	public static void main(String[] args) throws InterruptedException {
+		String url="https://www.hyrtutorials.com/p/alertsdemo.html";
+		WebDriver browser=new ChromeDriver();
+		browser.get(url);
+		browser.findElement(By.id("alertBox")).click();
+		Alert alert = browser.switchTo().alert();
+		String message= alert.getText(); 
+		System.out.println(message);
+		alert.accept();
+		Thread.sleep(2000);
+		browser.findElement(By.id("confirmBox")).click();
+		Thread.sleep(2000);
+		String message1= alert.getText();
+		System.out.println(message1);
+		browser.findElement(By.id("promptBox")).click();
+		Thread.sleep(2000);
+		String message2= alert.getText();
+		System.out.println(message2);
+		alert.sendKeys("Welcome");
+		alert.accept();
+		}
+}
+
+   Dropdown
+
+package automation;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
+
+
+
+
+public class Dropdownselect {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		String url="https://www.hyrtutorials.com/p/html-dropdown-elements-practice.html";
+		WebDriver browser=new ChromeDriver();
+		browser.get(url);
+		WebElement dropdown = browser.findElement(By.id("ide"));
+		Select select = new Select(dropdown);
+		select.selectByIndex(2);
+		Thread.sleep(2000);
+		select.selectByValue("nb");
+		Thread.sleep(2000);
+		select.selectByVisibleText("Eclipse");
+		Thread.sleep(2000);
+		browser.quit();
+		
+		
+	}
+}	
+
+
+Dropdown click
+
+
+package automation;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.WebElement;
+
+	
+
+	
+
+public class Dropdownclick {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String url="https://www.hyrtutorials.com/p/html-dropdown-elements-practice.html";
+		WebDriver browser=new ChromeDriver();
+		browser.get(url);
+		WebElement dropdown = browser.findElement(By.id("course"));
+		dropdown.click();
+		browser.findElement(By.xpath("//option[@value='python']")).click();
+		System.out.println("Dropdown clicked successfully");
+	
+		}
+
+}
+
+	
